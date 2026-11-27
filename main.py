@@ -12,7 +12,7 @@ Campus distances/coordinates are DEMO DATA. Replace with measured campus data.
 No third-party Python packages are required.
 """
 
-CAMPUS_NAME = "YOUR UNIVERSITY CAMPUS"  # Change this to your university's exact name.
+CAMPUS_NAME = "Rayat Bahra University, Punjab, India"  # Map search label; graph data below is illustrative.
 # (x, y) are illustrative drawing coordinates, not GPS coordinates.
 CAMPUS = {
     "Main Gate": {"xy": (90, 260), "type": "Entrance", "description": "Main entrance to the campus.", "services": "Entry and exit; visitor directions."},
@@ -86,7 +86,8 @@ def dijkstra(graph, start, destination):
 
 def alternative_routes(graph, start, destination, limit=3):
     """Find up to `limit` shortest simple paths for this small campus graph."""
-    queue = [(0, next(itertools.count()), [start])]
+    counter = itertools.count()
+    queue = [(0, next(counter), [start])]
     found = []
     while queue and len(found) < limit:
         distance, _, path = heapq.heappop(queue)
@@ -120,7 +121,7 @@ def all_simple_routes(graph, start, destination, limit=3):
 class SmartCampusApp:
     def __init__(self, root):
         self.root = root
-        self.root.title("Smart Campus Route Finder | Campus Navigation")
+        self.root.title("Smart Campus Route Finder | Rayat Bahra University")
         self.root.geometry("1220x800")
         self.root.minsize(1000, 680)
         self.root.configure(bg=BG)
@@ -165,11 +166,11 @@ class SmartCampusApp:
     def _build_ui(self):
         header = tk.Frame(self.root, bg=BG)
         header.pack(fill="x", padx=22, pady=(15, 10))
-        tk.Label(header, text="SMART CAMPUS  /  NAVIGATION", bg=BG, fg=GOLD,
+        tk.Label(header, text="RAYAT BAHRA UNIVERSITY  /  CAMPUS NAVIGATION", bg=BG, fg=GOLD,
                  font=("Segoe UI", 9, "bold")).pack(anchor="w")
         tk.Label(header, text="Route Finder", bg=BG, fg=TEXT,
                  font=("Segoe UI", 24, "bold")).pack(anchor="w")
-        tk.Label(header, text="Shortest paths • campus directory • road closures",
+        tk.Label(header, text="Shortest paths • campus directory • road closures • illustrative demo data",
                  bg=BG, fg=MUTED, font=("Segoe UI", 10)).pack(anchor="w")
 
         body = tk.Frame(self.root, bg=BG)
@@ -459,6 +460,4 @@ def main():
 
 
 if __name__ == "__main__":
-    # `counter` is used by the alternative route queue.
-    counter = itertools.count()
     main()
